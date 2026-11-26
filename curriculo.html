@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerador de Currículo | Meu RH</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--tx:#1a1a1a;--mut:#6b6558;--gold:#b8923a;--bd:#e4dccb;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1d1d1d;--tx:#f2efe8;--mut:#a39d8f;--gold:#d4af5a;--bd:#34302a;--inp:#161616}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1d1d1d;--tx:#f2efe8;--mut:#a39d8f;--gold:#d4af5a;--bd:#34302a;--inp:#161616}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{background:#111;color:#fff;padding:28px 20px;text-align:center;border-bottom:3px solid var(--gold)}
+header h1{margin:0;font-size:1.5rem;letter-spacing:.04em}
+header p{margin:6px 0 0;color:#d4af5a;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.05rem;color:var(--gold)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{grid-column:1/-1}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;color:var(--mut);margin-bottom:3px}
+input,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit}
+textarea{min-height:76px;resize:vertical}
+.item{border:1px dashed var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;position:relative}
+.item .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mut);cursor:pointer;font-size:1.1rem}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;cursor:pointer}
+.main{background:var(--gold);color:#111;border:0;font-weight:700;width:100%;padding:14px;font-size:1rem;margin-top:4px}
+.styles{display:flex;gap:10px;flex-wrap:wrap}
+.styles label{flex:1;min-width:150px;border:2px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer;color:var(--tx);font-size:.9rem}
+.styles input{display:none}
+.styles label:has(input:checked){border-color:var(--gold);background:rgba(184,146,58,.12)}
+.styles small{display:block;color:var(--mut)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sw label{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer;margin:0}.sw input{display:none}.sw label:has(input:checked){box-shadow:0 0 0 3px var(--tx)}
+#msg{margin-top:10px;text-align:center;font-size:.9rem;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding-bottom:20px}
+
+.back-link{display:block;color:#e8aa05;font-size:.85rem;margin-bottom:18px;text-decoration:none}.back-link:hover{text-decoration:underline}
+.privacy-note{color:var(--mut);font-size:.88rem;margin:0 0 24px}.item{padding-top:42px}.item .x{font-size:.8rem;padding:5px 8px}
+.styles input,.sw input{display:block;position:absolute;opacity:0;width:1px;height:1px;padding:0}.styles label,.sw label{position:relative}
+.styles label:focus-within,.sw label:focus-within,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}header h1{letter-spacing:0}
+</style>
+</head>
+<body>
+<header><a class="back-link" href="index.html">Voltar ao site Meu RH</a><h1>Gerador de currículo</h1><p>Monte seu currículo em PDF, de graça e em poucos minutos</p></header>
+<main><p class="privacy-note">Preencha suas informações e escolha um modelo. O PDF é gerado no seu navegador: seus dados e sua foto não são enviados ao Meu RH nem armazenados pelo site. Baixar o currículo não é uma candidatura a uma vaga.</p>
+<section><h2>1. Escolha o estilo</h2>
+<div class="styles">
+<label><input type="radio" name="st" value="classico" checked><b>Clássico</b><small>Faixa escura no topo</small></label>
+<label><input type="radio" name="st" value="moderno"><b>Moderno</b><small>Barra lateral escura</small></label>
+<label><input type="radio" name="st" value="minimo"><b>Minimalista</b><small>Limpo, linha fina</small></label>
+<label><input type="radio" name="st" value="elegante"><b>Elegante</b><small>Centralizado, letra com serifa</small></label>
+<label><input type="radio" name="st" value="suave"><b>Lateral suave</b><small>Barra lateral em tom claro</small></label>
+<label><input type="radio" name="st" value="bloco"><b>Destaque</b><small>Faixa colorida e títulos em bloco</small></label>
+</div></section>
+
+<section><h2>2. Escolha a cor</h2><div class="sw"><label title="Dourado" style="background:#b8923a"><input type="radio" aria-label="Dourado" name="cor" value="dourado" checked></label><label title="Azul" style="background:#2f6fb5"><input type="radio" aria-label="Azul" name="cor" value="azul"></label><label title="Verde" style="background:#2e8b64"><input type="radio" aria-label="Verde" name="cor" value="verde"></label><label title="Vinho" style="background:#a63350"><input type="radio" aria-label="Vinho" name="cor" value="vinho"></label><label title="Roxo" style="background:#7a58b0"><input type="radio" aria-label="Roxo" name="cor" value="roxo"></label><label title="Rosa" style="background:#d04a8a"><input type="radio" aria-label="Rosa" name="cor" value="rosa"></label><label title="Laranja" style="background:#e0802f"><input type="radio" aria-label="Laranja" name="cor" value="laranja"></label><label title="Grafite" style="background:#5b6470"><input type="radio" aria-label="Grafite" name="cor" value="grafite"></label></div></section>
+
+<section><h2>3. Dados pessoais</h2>
+<div class="g">
+<div class="f"><label for="nome">Nome completo *</label><input id="nome" required autocomplete="name" placeholder="Ex.: Maria da Silva"></div>
+<div class="f"><label for="cargo">Cargo ou área pretendida</label><input id="cargo" placeholder="Ex.: Auxiliar administrativo"></div>
+<div><label for="tel">Telefone / WhatsApp</label><input id="tel" type="tel" autocomplete="tel" placeholder="(74) 90000-0000"></div>
+<div><label for="email">E-mail</label><input id="email" autocomplete="email" type="email"></div>
+<div><label for="bairro">Bairro</label><input id="bairro"></div>
+<div><label for="cidade">Cidade / UF</label><input id="cidade" placeholder="Irecê - BA"></div>
+<div class="f"><label for="foto">Foto (opcional)</label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img id="pv" alt="" hidden style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><input id="foto" type="file" accept="image/*" onchange="prevFoto()" style="flex:1;min-width:180px"><button class="btn" id="rf" type="button" hidden onclick="remFoto()">Remover foto</button></div><small style="color:var(--mut)">Sem foto, o currículo sai normalmente, sem o espaço da imagem.</small></div>
+<div class="f"><label for="resumo">Resumo profissional</label><textarea id="resumo" placeholder="Fale em 2 ou 3 linhas sobre você e seus objetivos."></textarea></div>
+</div></section>
+
+<section><h2>4. Experiência profissional</h2><div id="exps"></div><button class="btn" onclick="addExp()">Adicionar experiência</button></section>
+<section><h2>5. Formação e cursos</h2><div id="edus"></div><button class="btn" onclick="addEdu()">Adicionar formação</button></section>
+<section><h2>6. Habilidades e idiomas</h2>
+<label for="skills">Separe por vírgula</label><textarea id="skills" placeholder="Atendimento ao cliente, Pacote Office, Comunicação, Inglês básico"></textarea></section>
+
+<button class="btn main" id="gen" onclick="gerar()">Gerar currículo em PDF</button>
+<div id="msg" role="status" aria-live="polite"></div>
+</main>
+<footer>MEU RH | Gestão de Pessoas | @gestaomeurh</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function addExp(){const d=document.createElement('div');d.className='item';d.innerHTML='<button class="x" onclick="this.parentNode.remove()" title="Remover" aria-label="Remover item">Remover</button><div class="g"><div><label>Cargo</label><input class="c"></div><div><label>Empresa</label><input class="e"></div><div class="f"><label>Período</label><input class="p" placeholder="Ex.: jan/2022 a mar/2024"></div><div class="f"><label>O que você fazia</label><textarea class="d"></textarea></div></div>';$('exps').appendChild(d)}
+function addEdu(){const d=document.createElement('div');d.className='item';d.innerHTML='<button class="x" onclick="this.parentNode.remove()" title="Remover" aria-label="Remover item">Remover</button><div class="g"><div class="f"><label>Curso / escolaridade</label><input class="c" placeholder="Ex.: Ensino médio completo"></div><div><label>Instituição</label><input class="e"></div><div><label>Período / conclusão</label><input class="p"></div></div>';$('edus').appendChild(d)}
+function associateLabels(container){container.querySelectorAll('label').forEach((label,i)=>{const field=label.nextElementSibling;if(field&&/INPUT|TEXTAREA/.test(field.tagName)){field.id=container.id+'-'+i;label.htmlFor=field.id;}})}
+const originalAddExp=addExp,originalAddEdu=addEdu;
+let entryId=0;
+addExp=function(){originalAddExp();const entry=$('exps').lastElementChild;entry.id='experience-'+(++entryId);associateLabels(entry)};
+addEdu=function(){originalAddEdu();const entry=$('edus').lastElementChild;entry.id='education-'+(++entryId);associateLabels(entry)};
+addExp();addEdu();
+
+const read=(box)=>[...box.children].map(n=>({c:n.querySelector('.c').value.trim(),e:n.querySelector('.e').value.trim(),p:n.querySelector('.p').value.trim(),d:(n.querySelector('.d')||{}).value||''})).filter(o=>o.c||o.e);
+
+function fotoQuad(file){return new Promise(res=>{if(!file)return res(null);const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=500;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,500,500);res(c.toDataURL('image/jpeg',.9))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
+
+function prevFoto(){const f=$('foto').files[0];$('pv').hidden=!f;$('rf').hidden=!f;if(!f)return;const r=new FileReader();r.onload=()=>{$('pv').src=r.result};r.readAsDataURL(f)}
+function remFoto(){$('foto').value='';prevFoto()}
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+
+async function gerar(){
+  const msg=$('msg');
+  const nome=$('nome').value.trim();
+  if(!nome){msg.textContent='Preencha o nome completo para continuar.';$('nome').focus();return}
+  if(!$('email').checkValidity()){$('email').reportValidity();return}
+  $('gen').disabled=true;
+  msg.textContent='Gerando seu currículo...';
+  const st=document.querySelector('input[name=st]:checked').value;
+  const cor=document.querySelector('input[name=cor]:checked').value;
+  const foto=await fotoQuad($('foto').files[0]);
+  const D={nome,cargo:$('cargo').value.trim(),tel:$('tel').value.trim(),email:$('email').value.trim(),bairro:$('bairro').value.trim(),cidade:$('cidade').value.trim(),resumo:$('resumo').value.trim(),exps:read($('exps')),edus:read($('edus')),skills:$('skills').value.split(/[,\n;]/).map(s=>s.trim()).filter(Boolean)};
+  try{
+    const doc=montar(D,st,foto,cor);
+    const nomeArq='curriculo-'+nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+    doc.save(nomeArq);msg.textContent='Pronto! Seu currículo foi gerado. Confira o download no seu dispositivo.';
+  }catch(e){msg.textContent=(e&&e.code==='declined')?'Download cancelado. Clique de novo quando quiser salvar.':'Não foi possível salvar o PDF. Verifique sua conexão e tente novamente.'}finally{$('gen').disabled=false}
+}
+
+const PAL={dourado:['#b8923a','#111111'],azul:['#2f6fb5','#12233f'],verde:['#2e8b64','#10281f'],vinho:['#a63350','#2e0f18'],roxo:['#7a58b0','#221338'],rosa:['#d04a8a','#3a1226'],laranja:['#e0802f','#33200f'],grafite:['#5b6470','#1c1f24']};
+function montar(D,st,foto,cor){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const [A,Dk]=PAL[cor]||PAL.dourado;const acc=hex(A),dk=hex(Dk);
+  const tint=(c,f)=>c.map(v=>Math.round(v+(255-v)*f));
+  const side=st==='moderno'||st==='suave',F=st==='elegante'?'times':'helvetica';
+  const X=side?72:15,W=side?123:180,TOP=20,BOT=278;
+  let y=0;
+  const footer=()=>{doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120);doc.text('MEU RH | Gestão de Pessoas | @gestaomeurh',105,288,{align:'center'});doc.setFontSize(6.5);doc.setTextColor(165);doc.text('gerado por @gestaomeurh',105,292.5,{align:'center'})};
+  const bgSide=()=>{if(st==='moderno'){doc.setFillColor(...dk);doc.rect(0,0,62,297,'F');doc.setFillColor(...acc);doc.rect(62,0,1.2,297,'F')}else{doc.setFillColor(...tint(acc,.86));doc.rect(0,0,62,297,'F')}};
+  const novaPg=()=>{footer();doc.addPage();if(side)bgSide();y=side?TOP:15};
+  const line=(t,size,style,col,gap,x=X,w=W,al)=>{doc.setFont(F,style);doc.setFontSize(size);doc.setTextColor(...col);doc.splitTextToSize(t,w).forEach(l=>{if(y>BOT)novaPg();al?doc.text(l,x,y,{align:al}):doc.text(l,x,y);y+=gap})};
+  const sec=t=>{if(y>BOT-20)novaPg();y+=3;
+    if(st==='bloco'){doc.setFillColor(...acc);doc.rect(X,y-4.5,W,6.5,'F');line(t.toUpperCase(),10,'bold',[255,255,255],5,X+2.5);y+=2}
+    else{line(t.toUpperCase(),11,'bold',acc,5);doc.setDrawColor(...acc);doc.setLineWidth(.4);doc.line(X,y-3,X+W,y-3);y+=2}};
+  const contatos=[D.tel,D.email,[D.bairro,D.cidade].filter(Boolean).join(', ')].filter(Boolean);
+  const hw=foto?W-34:W;
+  if(side){
+    bgSide();let sy=18;const dark=st==='moderno';
+    const tc=dark?[235,235,235]:[40,40,40],hc=dark?acc:acc.map(v=>Math.round(v*.7));
+    if(foto){doc.addImage(foto,'JPEG',11,sy,40,40);sy+=50}
+    const sl=(t,size,style,col)=>{doc.setFont('helvetica',style);doc.setFontSize(size);doc.setTextColor(...col);doc.splitTextToSize(t,46).forEach(l=>{doc.text(l,8,sy);sy+=size*.45+1.2})};
+    sl('CONTATO',10,'bold',hc);sy+=1;contatos.forEach(c=>{sl(c,9,'normal',tc);sy+=1});
+    if(D.skills.length){sy+=5;sl('HABILIDADES',10,'bold',hc);sy+=1;D.skills.forEach(s=>sl('• '+s,9,'normal',tc))}
+    y=TOP;line(D.nome,22,'bold',[25,25,25],9);if(D.cargo)line(D.cargo,12,'normal',hc,6);y+=4;
+  }else if(st==='classico'||st==='bloco'){
+    doc.setFillColor(...(st==='classico'?dk:acc));doc.rect(0,0,210,44,'F');
+    if(st==='classico'){doc.setFillColor(...acc);doc.rect(0,44,210,1.6,'F')}
+    y=19;line(D.nome,22,'bold',[255,255,255],9,15,hw);
+    if(D.cargo)line(D.cargo,12,'normal',st==='classico'?tint(acc,.35):[255,255,255],6,15,hw);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(235,235,235);doc.text(contatos.join('   |   '),15,38,{maxWidth:hw});
+    if(foto)doc.addImage(foto,'JPEG',166,6,32,32);
+    y=56;
+  }else if(st==='elegante'){
+    let cy=18;if(foto){doc.addImage(foto,'JPEG',91,12,28,28);cy=46}
+    y=cy;line(D.nome,24,'bold',[25,25,25],9,105,W,'center');
+    if(D.cargo)line(D.cargo,12,'italic',acc,6,105,W,'center');
+    doc.setFont('times','normal');doc.setFontSize(9.5);doc.setTextColor(100);doc.text(contatos.join('  |  '),105,y+1,{align:'center',maxWidth:W});y+=5;
+    doc.setDrawColor(...acc);doc.setLineWidth(.6);doc.line(15,y,195,y);doc.setLineWidth(.2);doc.line(15,y+1.2,195,y+1.2);y+=6;
+  }else{
+    y=20;line(D.nome,24,'bold',[25,25,25],10,15,hw);if(D.cargo)line(D.cargo,12,'normal',[58,63,71],6,15,hw);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(100);doc.text(contatos.join('   |   '),15,y+2,{maxWidth:hw});
+    if(foto)doc.addImage(foto,'JPEG',163,10,32,32);
+    y=Math.max(y+8,46);doc.setDrawColor(...acc);doc.setLineWidth(.8);doc.line(15,y,195,y);y+=4;
+  }
+  const K=[25,25,25],T=[45,45,45],M=[100,100,100];
+  if(D.resumo){sec('Resumo profissional');line(D.resumo,10,'normal',T,5)}
+  if(D.exps.length){sec('Experiência profissional');D.exps.forEach(o=>{
+    if(y>BOT-18)novaPg();
+    line(o.c||o.e,10.5,'bold',K,5);
+    const sub=[o.c?o.e:'',o.p].filter(Boolean).join('  |  ');if(sub)line(sub,9,'italic',M,4.6);
+    if(o.d)line(o.d,10,'normal',T,5);y+=2.5})}
+  if(D.edus.length){sec('Formação e cursos');D.edus.forEach(o=>{
+    if(y>BOT-14)novaPg();
+    line(o.c||o.e,10.5,'bold',K,5);
+    const sub=[o.c?o.e:'',o.p].filter(Boolean).join('  |  ');if(sub)line(sub,9,'italic',M,4.6);y+=2})}
+  if(!side&&D.skills.length){sec('Habilidades e idiomas');line(D.skills.join('  •  '),10,'normal',T,5)}
+  footer();
+  return doc;
+}
+</script>
+</body>
+</html>
