@@ -73,3 +73,30 @@
 .pdl-banner{display:grid;grid-template-columns:.8fr 1.5fr;gap:8%;align-items:center;background:radial-gradient(ellipse at 0 100%,#78602330,transparent 60%),#151515;color:#fff;border-top:1px solid #34312a;border-bottom:1px solid #34312a}.pdl-mark{padding:48px 20px;border:1px solid #e8aa0545;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;max-width:340px;width:100%;background:linear-gradient(145deg,#ffffff06,#ffffff00)}.pdl-mark strong{font-family:Manrope,Arial,sans-serif;font-size:clamp(4rem,8vw,7rem);line-height:1.4;font-weight:500;letter-spacing:-.06em;color:var(--gold)}.pdl-mark span{font-size:.72rem;letter-spacing:.24em;text-align:center;color:#d9cfb7;line-height:1.8}.pdl-copy .eyebrow{color:var(--gold);margin-bottom:20px}.pdl-copy h2{font-size:clamp(2rem,3.5vw,3.4rem);max-width:650px}.pdl-copy h3{font-size:1.1rem;letter-spacing:-.01em;font-weight:600;margin-bottom:14px}.pdl-copy p:not(.eyebrow){color:#c4c4c4;max-width:680px}.pdl-copy .button{margin-top:10px}.pdl-copy .button:focus-visible{outline:2px solid #fff;outline-offset:5px}@media(max-width:760px){.pdl-banner{grid-template-columns:1fr;gap:32px}.pdl-mark{aspect-ratio:auto;max-width:none;padding:24px;flex-direction:row;gap:20px;justify-content:space-between}.pdl-mark strong{font-size:3.4rem}.pdl-mark span{font-size:.6rem;letter-spacing:.12em}.pdl-mark span:first-child{display:none}.pdl-copy .button{width:100%;justify-content:center}}
 
 .clients-new .client-logo{width:238px;height:160px;padding:20px}.clients-new .logo-art{width:198px;height:120px;opacity:.8;filter:saturate(.8);mix-blend-mode:multiply}.clients-new .logo-art img{width:100%;height:100%;object-fit:contain;transform:none}.clients-new .client-logo:hover .logo-art{opacity:1;filter:none}@media(max-width:760px){.clients-new .client-logo{width:210px;height:146px;padding:18px}.clients-new .logo-art{width:174px;height:110px}}
+
+/* Optical sizing based on the visible artwork, preserving original files. */
+.clients-new .logo-art{position:relative}.clients-new .logo-art img{position:absolute;max-width:none;height:auto;left:50%;top:50%;object-fit:initial}
+.clients-new .logo-art img[src="cliente-agrotop.png"]{width:65.757%;transform:translate(-50.000%,-46.237%)}
+.clients-new .logo-art img[src="cliente-casa-construtor.png"]{width:70.313%;transform:translate(-49.844%,-48.979%)}
+.clients-new .logo-art img[src="cliente-clammed.png"]{width:101.302%;transform:translate(-50.056%,-50.395%)}
+.clients-new .logo-art img[src="cliente-emagrecentro.png"]{width:101.175%;transform:translate(-50.056%,-50.282%)}
+.clients-new .logo-art img[src="cliente-enove.png"]{width:103.546%;transform:translate(-50.000%,-51.765%)}
+.clients-new .logo-art img[src="cliente-farma-fabio.png"]{width:100.897%;transform:translate(-50.023%,-53.591%)}
+.clients-new .logo-art img[src="cliente-fisio-saude.png"]{width:96.044%;transform:translate(-50.063%,-47.177%)}
+.clients-new .logo-art img[src="cliente-geocomercial.png"]{width:64.805%;transform:translate(-48.122%,-49.756%)}
+.clients-new .logo-art img[src="cliente-grupo-cruz.png"]{width:88.929%;transform:translate(-50.037%,-46.961%)}
+.clients-new .logo-art img[src="cliente-karla-eimy.png"]{width:99.329%;transform:translate(-50.260%,-47.607%)}
+.clients-new .logo-art img[src="cliente-lara.png"]{width:111.762%;transform:translate(-50.028%,-53.495%)}
+.clients-new .logo-art img[src="cliente-los-doces.png"]{width:66.110%;transform:translate(-50.399%,-49.203%)}
+.clients-new .logo-art img[src="cliente-mania-play.png"]{width:84.321%;transform:translate(-49.447%,-51.367%)}
+.clients-new .logo-art img[src="cliente-mega-mais.png"]{width:90.866%;transform:translate(-50.159%,-47.329%)}
+.clients-new .logo-art img[src="cliente-mormaii.png"]{width:101.406%;transform:translate(-49.935%,-51.807%)}
+.clients-new .logo-art img[src="cliente-nascimento.png"]{width:109.091%;transform:translate(-50.065%,-50.391%)}
+.clients-new .logo-art img[src="cliente-nextflow.png"]{width:99.374%;transform:translate(-50.370%,-51.854%)}
+.clients-new .logo-art img[src="cliente-pentagono.png"]{width:78.042%;transform:translate(-50.190%,-50.919%)}
+.clients-new .logo-art img[src="cliente-pneuscar.png"]{width:94.605%;transform:translate(-50.358%,-47.754%)}
+.clients-new .logo-art img[src="cliente-pontocom.png"]{width:110.996%;transform:translate(-50.107%,-48.489%)}
+.clients-new .logo-art img[src="cliente-smartshop.png"]{width:110.337%;transform:translate(-50.239%,-48.804%)}
+.clients-new .logo-art img[src="cliente-stimoli.png"]{width:91.266%;transform:translate(-50.033%,-48.242%)}
+.clients-new .logo-art img[src="cliente-vivian-ramos.png"]{width:106.662%;transform:translate(-50.000%,-47.520%)}
+.clients-new .logo-art img[src="cliente-w4.png"]{width:79.365%;transform:translate(-49.561%,-48.405%)}
