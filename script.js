@@ -5,7 +5,7 @@ toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');to
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.contains('open')){closeMenu();toggle.focus();}});
 document.addEventListener('click',event=>{if(!event.target.closest('header'))closeMenu();});
-window.matchMedia('(min-width: 761px)').addEventListener('change',closeMenu);
+window.matchMedia('(min-width: 1201px)').addEventListener('change',closeMenu);
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Reveal once on arrival; content remains visible if motion is reduced.
@@ -76,4 +76,30 @@ if(clients&&logoTrack&&logoGroup){
   if('IntersectionObserver' in window){
     new IntersectionObserver(entries=>entries.forEach(entry=>{visible=entry.isIntersecting;})).observe(clients);
   }
+}
+
+// Prepare a message locally; the visitor chooses whether to send it.
+const diagnosisForm=document.getElementById('diagnosis-form');
+if(diagnosisForm){
+ diagnosisForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!diagnosisForm.reportValidity())return;
+  const data=new FormData(diagnosisForm);
+  const value=key=>String(data.get(key)||'').trim();
+  const message=['Olá, Meu RH! Gostaria de conversar sobre um diagnóstico empresarial.',
+   'Nome: '+value('nome'),'Empresa: '+value('empresa'),'Cidade: '+value('cidade'),
+   'Equipe: '+value('equipe'),'Solução de interesse: '+value('servico')];
+  const challenges=data.getAll('desafios');
+  if(challenges.length)message.push('Principais desafios: '+challenges.join(', '));
+  if(value('contexto'))message.push('Contexto: '+value('contexto'));
+  const link=document.getElementById('diagnosis-link');
+  link.href='https://wa.me/557436412436?text='+encodeURIComponent(message.join('\n'));
+  link.hidden=false;
+  document.getElementById('diagnosis-status').textContent='Mensagem preparada. Abra o WhatsApp para revisar e enviar.';
+  link.focus();
+ });
+ diagnosisForm.addEventListener('input',()=>{
+  document.getElementById('diagnosis-link').hidden=true;
+  document.getElementById('diagnosis-status').textContent='';
+ });
 }
