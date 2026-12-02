@@ -166,3 +166,9 @@ header nav .portal-link{border:1px solid #d9d6cf;border-radius:6px;padding:10px 
 .return-navigation .return-home:focus-visible{outline:3px solid #806000;outline-offset:4px}
 .return-home span[aria-hidden]{font-size:1.4rem}
 @media(max-width:760px){.return-navigation{padding:14px 20px}.return-navigation .return-home{min-height:48px;padding:0 18px;font-size:.9rem}}
+
+#diagnosis-link[hidden]{display:none!important}
+#diagnosis-link:not([hidden]){display:flex;width:100%;justify-content:center;min-height:58px;margin-top:14px;padding:18px 24px;border:2px solid #09653a;border-radius:12px;background:#117b46;color:#fff;font-size:1.05rem;font-weight:700;text-align:center;box-shadow:0 6px 18px #117b4626;text-decoration:none}
+#diagnosis-link:hover{background:#085e34;border-color:#085e34}
+#diagnosis-link:focus-visible{outline:3px solid #e8aa05;outline-offset:4px}
+#diagnosis-status:not(:empty){margin-top:26px;padding:16px 20px;background:#edf7f0;border-left:4px solid #117b46;border-radius:6px;color:#164c2e;font-weight:600}
