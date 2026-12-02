@@ -10,7 +10,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 // Reveal once on arrival; content remains visible if motion is reduced.
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-const revealElements=document.querySelectorAll('.about>div,.purpose article,.values,.section-heading,.service,.director-copy,.contact>div');
+const revealElements=document.querySelectorAll('[data-reveal],.about>div,.purpose article,.values,.section-heading,.service,.director-copy,.contact>div');
 let revealObserver;
 function setupReveals(){
   revealObserver?.disconnect();
@@ -103,3 +103,28 @@ if(diagnosisForm){
   document.getElementById('diagnosis-status').textContent='';
  });
 }
+
+// Animate verified metrics once on entry; reduced motion keeps final values.
+const metricCounters=document.querySelectorAll('[data-count]');
+const metricJobs=new Map();
+function finishMetric(el){const job=metricJobs.get(el);if(job)cancelAnimationFrame(job);metricJobs.delete(el);el.textContent=Number(el.dataset.count).toLocaleString('pt-BR');}
+function animateMetric(el){
+ const target=Number(el.dataset.count);
+ if(!Number.isFinite(target)||target<0)return;
+ if(motionPreference.matches){finishMetric(el);return;}
+ const started=performance.now();
+ function tick(now){const progress=Math.min((now-started)/1400,1);el.textContent=Math.round(target*(1-Math.pow(1-progress,3))).toLocaleString('pt-BR');if(progress<1)metricJobs.set(el,requestAnimationFrame(tick));else finishMetric(el);}
+ metricJobs.set(el,requestAnimationFrame(tick));
+}
+if('IntersectionObserver' in window){const counterObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){counterObserver.unobserve(entry.target);animateMetric(entry.target);}});},{threshold:.6});metricCounters.forEach(el=>counterObserver.observe(el));}
+else metricCounters.forEach(finishMetric);
+motionPreference.addEventListener('change',()=>{if(motionPreference.matches)metricCounters.forEach(finishMetric);});
+
+// Open linked solutions while preserving native keyboard-accessible disclosures.
+function openLinkedSolution(){
+ const id=location.hash.slice(1);
+ const item=document.getElementById(id);
+ if(item?.classList.contains('solution-row'))item.open=true;
+}
+window.addEventListener('hashchange',openLinkedSolution);
+openLinkedSolution();
